@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free client-side image compressor. Compress PNG, JPG, and WebP images directly in your browser without uploading files to a server.">
+<meta name="theme-color" content="#09090b">
+<title>Client-Side Image Compressor — Compress PNG &amp; JPG in Browser | KitMint</title>
+<link rel="canonical" href="https://kitmint.velmoracreatives.com/image-compressor">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:title" content="Client-Side Image Compressor — Compress PNG &amp; JPG in Browser | KitMint">
+<meta property="og:description" content="Free client-side image compressor. Compress PNG, JPG, and WebP images directly in your browser without uploading files to a server.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitmint.velmoracreatives.com/image-compressor">
+<meta property="og:site_name" content="KitMint">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Client-Side Image Compressor — Compress PNG &amp; JPG in Browser | KitMint">
+<meta name="twitter:description" content="Compress PNG, JPG, and WebP images directly in your browser without uploading files to any server.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "KitMint Client-Side Image Compressor",
+  "url": "https://kitmint.velmoracreatives.com/image-compressor",
+  "description": "Browser-based client-side image compressor and format converter using HTML5 Canvas. Compress PNG, JPG, and WebP images locally with zero uploads.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "All",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does a client-side image compressor work without uploading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "KitMint uses your browser's built-in HTML5 Canvas API to decode your PNG, JPG, or WebP file in local memory and re-encode it at your chosen quality level. Your image bytes never leave your computer or phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compress PNG or JPG to WebP in the browser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Drop any PNG or JPG into the tool, select WebP in the Convert to dropdown, and adjust the quality slider. WebP typically cuts file size by 40% to 75% while preserving sharp visual quality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What quality percentage should I use for web and e-commerce images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A quality setting between 75% and 85% offers the best balance of visual clarity and small file size for product photos, blog graphics, and hero banners."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does selecting PNG output ignore the quality slider?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PNG is a lossless compression format, meaning browsers do not apply lossy quality quantization when exporting PNG files. Switch the output format to WebP or JPEG to compress file size."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'ui-monospace', 'monospace'] },
+      colors: { ink: '#09090b', surface: '#18181b', line: '#27272a' }
+    } }
+  };
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="min-h-screen">
+<div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+
+  <header class="mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 text-white" aria-label="KitMint home">
+        <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="km" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#km)"/><path d="M11 8.5v15M11 16.5l9.5-8M14.8 14l6.2 9.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="text-xl font-bold tracking-tight">KitMint</span>
+      </a>
+      <p class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        100% Client-Side • Zero Uploads • Free Forever
+      </p>
+    </div>
+
+    <nav aria-label="Primary Tools" class="mt-6 flex flex-wrap gap-2">
+      <a href="/" class="tab">All Tools Hub</a>
+      <a href="/image-compressor" class="tab nav-pill-active" aria-current="page">Image Compressor</a>
+      <a href="/png-to-webp" class="tab">PNG to WebP</a>
+      <a href="/profit-margin-calculator" class="tab">Profit Calculator</a>
+      <a href="/roas-calculator" class="tab">ROAS Calculator</a>
+      <a href="/serp-snippet-tool" class="tab">SERP Snippet Checker</a>
+    </nav>
+
+    <div class="mt-8 mb-6 max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Client-Side Image Compressor</h1>
+      <p class="mt-3 text-zinc-400 max-w-2xl">Compress PNG, JPG, and WebP images directly in your browser without uploading files to any server. Adjust compression quality with instant side-by-side previews.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="panel-image" class="grid gap-4 lg:grid-cols-3">
+      <div class="card p-5 lg:col-span-2">
+        <h2 class="text-base font-semibold text-white mb-4">Add an image</h2>
+        <div id="drop" class="drop" role="button" tabindex="0" aria-label="Choose an image or drop it here">
+          <svg class="mx-auto mb-3 text-indigo-400" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+          <p class="text-sm text-zinc-200 font-medium">Drop a PNG, JPG or WebP here, or click to browse</p>
+          <p class="text-xs text-zinc-500 mt-1">Processed locally with your browser’s HTML5 canvas</p>
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+        </div>
+        <div id="previews" class="grid sm:grid-cols-2 gap-4 mt-5" hidden>
+          <figure>
+            <figcaption class="label">Original <span id="origMeta" class="num text-zinc-500"></span></figcaption>
+            <div class="checker rounded-xl border border-line h-52 grid place-items-center overflow-hidden"><img id="origImg" alt="Original image preview" class="max-h-full max-w-full object-contain"></div>
+          </figure>
+          <figure>
+            <figcaption class="label">Optimized <span id="outMeta" class="num text-zinc-500"></span></figcaption>
+            <div class="checker rounded-xl border border-line h-52 grid place-items-center overflow-hidden"><img id="outImg" alt="Optimized image preview" class="max-h-full max-w-full object-contain"></div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="grid gap-4 content-start">
+        <div class="card p-5">
+          <h2 class="text-base font-semibold text-white mb-4">Compression Settings</h2>
+          <div class="flex items-center justify-between">
+            <label for="quality" class="label !mb-0">Quality</label>
+            <span id="qval" class="num text-sm text-indigo-300">80%</span>
+          </div>
+          <input id="quality" type="range" min="10" max="100" step="1" value="80" class="mt-2">
+          <p id="pngNote" class="text-xs text-amber-400 mt-1" hidden>PNG is lossless, so quality doesn’t change its size. Pick WebP or JPEG to compress.</p>
+          <label for="format" class="label mt-4">Output format</label>
+          <select id="format" class="field">
+            <option value="image/webp">WebP (smallest)</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/png">PNG</option>
+          </select>
+          <button id="download" class="btn btn-primary w-full mt-5" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/><path d="M4 20h16"/></svg>
+            Download compressed image
+          </button>
+        </div>
+        <div class="card p-5">
+          <h2 class="text-base font-semibold text-white mb-4">Size comparison</h2>
+          <dl class="grid grid-cols-2 gap-4">
+            <div><dt class="label">Original</dt><dd id="sizeOrig" class="num text-xl text-white">–</dd></div>
+            <div><dt class="label">Optimized</dt><dd id="sizeOut" class="num text-xl text-white">–</dd></div>
+          </dl>
+          <div class="mt-4 pt-4 border-t border-line">
+            <p id="saved" class="num text-2xl font-bold text-zinc-500">–</p>
+            <p id="savedNote" class="text-xs text-zinc-500 mt-1">Add an image to see how much you save.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="how-title">
+      <h2 id="how-title" class="text-xl sm:text-2xl font-bold tracking-tight text-white">How client-side image compression works</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <article class="card p-5">
+          <span class="num text-xs font-bold text-indigo-400">STEP 01</span>
+          <h3 class="mt-1 text-base font-semibold text-white">Select or drop your image</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">Drag a PNG, JPG, or WebP image into the drop zone. Your browser reads the file locally into memory without making any network requests.</p>
+        </article>
+        <article class="card p-5">
+          <span class="num text-xs font-bold text-indigo-400">STEP 02</span>
+          <h3 class="mt-1 text-base font-semibold text-white">Tune quality and format</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">Slide the quality control between 10% and 100% and choose WebP, JPEG, or PNG. Inspect the side-by-side preview and exact KB savings in real time.</p>
+        </article>
+        <article class="card p-5">
+          <span class="num text-xs font-bold text-indigo-400">STEP 03</span>
+          <h3 class="mt-1 text-base font-semibold text-white">Download immediately</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">Save your optimized image straight from browser memory. Close the tab and zero copies remain anywhere.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="text-xl sm:text-2xl font-bold tracking-tight text-white">Frequently asked questions</h2>
+      <div class="mt-6 grid gap-3 max-w-3xl">
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">How does a client-side image compressor work without uploading?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">KitMint uses your browser's built-in HTML5 Canvas API to decode your PNG, JPG, or WebP file in local memory and re-encode it at your chosen quality level. Your image bytes never leave your computer or phone.</p>
+        </details>
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">Can I compress PNG or JPG to WebP in the browser?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">Yes. Drop any PNG or JPG into the tool, select WebP in the Output format dropdown, and adjust the quality slider. WebP typically cuts file size by 40% to 75% while preserving sharp visual quality.</p>
+        </details>
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">What quality percentage should I use for web and e-commerce images?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">A quality setting between 75% and 85% offers the best balance of visual clarity and small file size for product photos, blog graphics, and hero banners.</p>
+        </details>
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">Why does selecting PNG output ignore the quality slider?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">PNG is a lossless compression format, meaning browsers do not apply lossy quality quantization when exporting PNG files. Switch the output format to WebP or JPEG to compress file size.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-14 border-t border-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+    <p>© 2026 KitMint. 100% Client-Side • Zero Uploads • Free Forever.</p>
+    <nav aria-label="Footer" class="flex flex-wrap gap-4">
+      <a href="/" class="hover:text-zinc-300">Home</a>
+      <a href="/about" class="hover:text-zinc-300">About</a>
+      <a href="/privacy" class="hover:text-zinc-300">Privacy Policy</a>
+      <a href="/terms" class="hover:text-zinc-300">Terms of Service</a>
+      <a href="/contact" class="hover:text-zinc-300">Contact</a>
+    </nav>
+  </footer>
+</div>
+
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+<script src="/script.js"></script>
+</body>
+</html>
