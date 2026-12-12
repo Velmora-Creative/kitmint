@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free Break-Even ROAS calculator for Facebook Ads, TikTok Ads, and Google Shopping. Find your minimum profitable Return on Ad Spend based on product costs and fees.">
+<meta name="theme-color" content="#09090b">
+<title>Break-Even ROAS Calculator — Facebook &amp; TikTok Ads ROAS Math | KitMint</title>
+<link rel="canonical" href="https://kitmint.velmoracreatives.com/roas-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:title" content="Break-Even ROAS Calculator — Facebook &amp; TikTok Ads ROAS Math | KitMint">
+<meta property="og:description" content="Calculate your exact Break-Even ROAS and compare your live ad spend against contribution margin privately in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitmint.velmoracreatives.com/roas-calculator">
+<meta property="og:site_name" content="KitMint">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Break-Even ROAS Calculator — Facebook &amp; TikTok Ads ROAS Math | KitMint">
+<meta name="twitter:description" content="Find your minimum profitable Return on Ad Spend for Meta, TikTok, and Google Ads.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "KitMint Break-Even ROAS Calculator",
+  "url": "https://kitmint.velmoracreatives.com/roas-calculator",
+  "description": "Browser-based Break-Even ROAS and ad spend profitability calculator for paid social and e-commerce media buyers.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the formula for Break-Even ROAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Break-Even ROAS = Selling Price ÷ Profit Before Ad Spend (Contribution Margin). Equivalently, it equals 1 ÷ Gross Profit Margin Percentage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good ROAS for Facebook and TikTok ads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A good ROAS depends entirely on your product margins. If your Break-Even ROAS is 2.0x, a 3.0x ROAS yields strong net profit. If your Break-Even ROAS is 3.5x, a 3.0x ROAS actually loses money on every sale."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I lower my Break-Even ROAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can lower your Break-Even ROAS by increasing average order value (AOV) with bundles, negotiating lower supplier COGS, or reducing shipping and packaging expenses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this ROAS calculator track my ad account data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. KitMint runs 100% client-side in your browser without third-party trackers, account connections, or server storage."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'ui-monospace', 'monospace'] },
+      colors: { ink: '#09090b', surface: '#18181b', line: '#27272a' }
+    } }
+  };
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="min-h-screen">
+<div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+
+  <header class="mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 text-white" aria-label="KitMint home">
+        <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="km" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#km)"/><path d="M11 8.5v15M11 16.5l9.5-8M14.8 14l6.2 9.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="text-xl font-bold tracking-tight">KitMint</span>
+      </a>
+      <p class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        100% Client-Side • Zero Uploads • Free Forever
+      </p>
+    </div>
+
+    <nav aria-label="Primary Tools" class="mt-6 flex flex-wrap gap-2">
+      <a href="/" class="tab">All Tools Hub</a>
+      <a href="/image-compressor" class="tab">Image Compressor</a>
+      <a href="/png-to-webp" class="tab">PNG to WebP</a>
+      <a href="/profit-margin-calculator" class="tab">Profit Calculator</a>
+      <a href="/roas-calculator" class="tab nav-pill-active" aria-current="page">ROAS Calculator</a>
+      <a href="/serp-snippet-tool" class="tab">SERP Snippet Checker</a>
+    </nav>
+
+    <div class="mt-8 mb-6 max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Break-Even ROAS Calculator</h1>
+      <p class="mt-3 text-zinc-400 max-w-2xl">Know your exact minimum Return on Ad Spend before launching Facebook, TikTok, or Google Ad campaigns. Test ad spend per acquisition against your real contribution margin.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="panel-profit" class="grid gap-4 lg:grid-cols-3">
+      <div class="card p-5 lg:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-semibold text-white">Order value &amp; ad cost inputs</h2>
+          <div class="flex items-center gap-2">
+            <label for="currency" class="text-xs text-zinc-500">Currency</label>
+            <select id="currency" class="field !w-auto !py-1.5 text-sm">
+              <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="INR">INR</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="label" for="price">Average order value (Selling price)</label><div class="field-wrap"><span class="affix pre cur">$</span><input id="price" class="field has-pre num" type="number" inputmode="decimal" min="0" step="0.01" value="60.00"></div></div>
+          <div><label class="label" for="ads">Target ad spend per sale (CPA)</label><div class="field-wrap"><span class="affix pre cur">$</span><input id="ads" class="field has-pre num" type="number" inputmode="decimal" min="0" step="0.01" value="15.00"></div></div>
+          <div><label class="label" for="cost">Product cost (COGS)</label><div class="field-wrap"><span class="affix pre cur">$</span><input id="cost" class="field has-pre num" type="number" inputmode="decimal" min="0" step="0.01" value="16.00"></div></div>
+          <div><label class="label" for="ship">Shipping cost</label><div class="field-wrap"><span class="affix pre cur">$</span><input id="ship" class="field has-pre num" type="number" inputmode="decimal" min="0" step="0.01" value="6.00"></div></div>
+          <div><label class="label" for="pack">Packaging cost</label><div class="field-wrap"><span class="affix pre cur">$</span><input id="pack" class="field has-pre num" type="number" inputmode="decimal" min="0" step="0.01" value="1.50"></div></div>
+          <div><label class="label" for="fee">Platform &amp; gateway fee</label><div class="field-wrap"><input id="fee" class="field has-post num" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="3.5"><span class="affix post">%</span></div></div>
+        </div>
+        <p class="text-xs text-zinc-500 mt-4">Break-even ROAS tells you the exact revenue multiple needed per $1 of ad spend to cover all product, shipping, and fee costs.</p>
+      </div>
+
+      <div class="grid gap-4 content-start">
+        <div class="card p-5">
+          <p class="label">Break-even ROAS target</p>
+          <p id="beRoas" class="num text-3xl font-bold text-white">–</p>
+          <p id="roasNote" class="text-xs text-zinc-500 mt-1">–</p>
+        </div>
+        <div class="card p-5">
+          <p class="label">Net profit after ad spend</p>
+          <p id="net" class="num text-3xl font-bold text-white">–</p>
+          <p id="margin" class="num text-sm text-zinc-400 mt-1">–</p>
+        </div>
+      </div>
+
+      <div class="card p-5 lg:col-span-3">
+        <h2 class="text-base font-semibold text-white mb-4">Unit revenue allocation</h2>
+        <div id="bar" class="flex h-4 w-full rounded-full overflow-hidden bg-zinc-900 border border-line" role="img" aria-label="Cost and profit breakdown"></div>
+        <ul id="legend" class="mt-5 grid grid-cols-2 sm:grid-cols-5 gap-4"></ul>
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="how-title">
+      <h2 id="how-title" class="text-xl sm:text-2xl font-bold tracking-tight text-white">How to use the Break-Even ROAS calculator</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <article class="card p-5">
+          <span class="num text-xs font-bold text-indigo-400">STEP 01</span>
+          <h3 class="mt-1 text-base font-semibold text-white">Input your AOV and non-ad costs</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">Enter your product selling price, manufacturing COGS, fulfillment shipping, packaging, and payment processing percentage.</p>
+        </article>
+        <article class="card p-5">
+          <span class="num text-xs font-bold text-indigo-400">STEP 02</span>
+          <h3 class="mt-1 text-base font-semibold text-white">Read your Break-Even ROAS</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">KitMint divides your selling price by your pre-ad contribution margin to show the exact ROAS threshold where profit equals zero.</p>
+        </article>
+        <article class="card p-5">
+          <span class="num text-xs font-bold text-indigo-400">STEP 03</span>
+          <h3 class="mt-1 text-base font-semibold text-white">Simulate target CPA scenarios</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">Adjust your Ad Spend per Sale field to verify whether your live Meta or TikTok ad campaigns are generating positive net cash flow.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="text-xl sm:text-2xl font-bold tracking-tight text-white">Frequently asked questions</h2>
+      <div class="mt-6 grid gap-3 max-w-3xl">
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">What is the formula for Break-Even ROAS?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">Break-Even ROAS = Selling Price ÷ Profit Before Ad Spend (Contribution Margin). Equivalently, it equals 1 ÷ Gross Profit Margin Percentage.</p>
+        </details>
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">What is a good ROAS for Facebook and TikTok ads?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">A good ROAS depends entirely on your product margins. If your Break-Even ROAS is 2.0x, a 3.0x ROAS yields strong net profit. If your Break-Even ROAS is 3.5x, a 3.0x ROAS actually loses money on every sale.</p>
+        </details>
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">How do I lower my Break-Even ROAS?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">You can lower your Break-Even ROAS by increasing average order value (AOV) with bundles, negotiating lower supplier COGS, or reducing shipping and packaging expenses.</p>
+        </details>
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">Does this ROAS calculator track my ad account data?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">No. KitMint runs 100% client-side in your browser without third-party trackers, account connections, or server storage.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-14 border-t border-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+    <p>© 2026 KitMint. 100% Client-Side • Zero Uploads • Free Forever.</p>
+    <nav aria-label="Footer" class="flex flex-wrap gap-4">
+      <a href="/" class="hover:text-zinc-300">Home</a>
+      <a href="/about" class="hover:text-zinc-300">About</a>
+      <a href="/privacy" class="hover:text-zinc-300">Privacy Policy</a>
+      <a href="/terms" class="hover:text-zinc-300">Terms of Service</a>
+      <a href="/contact" class="hover:text-zinc-300">Contact</a>
+    </nav>
+  </footer>
+</div>
+
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+<script src="/script.js"></script>
+</body>
+</html>
