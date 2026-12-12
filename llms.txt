@@ -1,8 +1,17 @@
 # KitMint
 
-> KitMint is a free, privacy-first browser utility hub for digital creators and e-commerce sellers. All tools run 100% client-side with zero server uploads.
+> KitMint (https://kitmint.velmoracreatives.com) is a free, privacy-first browser utility hub for digital creators and e-commerce sellers. All tools run 100% client-side with zero server uploads.
 
 ## Core Tools
-- **Client-Side Image Optimizer & Converter**: Compress PNG, JPG, and WebP images locally using HTML5 Canvas with custom quality sliders.
-- **E-Commerce Profit & Margin Calculator**: Calculate net profit per unit, profit margin percentages, and break-even ROAS across multiple currencies (USD, EUR, GBP, INR).
-- **SEO Text & Snippet Formatter**: Live character/word counter, case converter, and Google Title Tag (60 chars) & Meta Description (160 chars) length checker.
+- [All-in-One Utility Hub](https://kitmint.velmoracreatives.com/): Combined workspace featuring the image optimizer, profit calculator, and text formatter.
+- [Client-Side Image Compressor](https://kitmint.velmoracreatives.com/image-compressor): Compress PNG, JPG, and WebP images locally in your browser using HTML5 Canvas with custom quality sliders.
+- [PNG to WebP Converter](https://kitmint.velmoracreatives.com/png-to-webp): Offline-capable converter pre-configured to encode PNG and JPG images to WebP at 80% quality while preserving alpha transparency.
+- [E-Commerce Profit Margin Calculator](https://kitmint.velmoracreatives.com/profit-margin-calculator): Calculate net profit per unit, profit margin percentages, COGS, shipping, packaging, and platform fees across USD, EUR, GBP, and INR.
+- [Break-Even ROAS Calculator](https://kitmint.velmoracreatives.com/roas-calculator): Calculate minimum profitable Return on Ad Spend and compare live ad spend against unit contribution margin.
+- [Google SERP Snippet Length Checker](https://kitmint.velmoracreatives.com/serp-snippet-tool): Live 60-character Title Tag and 160-character Meta Description meters, word/reading-time counter, and smart Title Case formatter.
+
+## Information & Policies
+- [About KitMint](https://kitmint.velmoracreatives.com/about)
+- [Privacy Policy](https://kitmint.velmoracreatives.com/privacy)
+- [Terms of Service](https://kitmint.velmoracreatives.com/terms)
+- [Contact](https://kitmint.velmoracreatives.com/contact)
