@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free Google SERP snippet length checker, title tag &amp; meta description character counter, reading time estimator, and instant Title Case formatter.">
+<meta name="theme-color" content="#09090b">
+<title>Google SERP Snippet Length Checker &amp; Title Tag Counter | KitMint</title>
+<link rel="canonical" href="https://kitmint.velmoracreatives.com/serp-snippet-tool">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:title" content="Google SERP Snippet Length Checker &amp; Title Tag Counter | KitMint">
+<meta property="og:description" content="Check Google Title Tag (60 chars) and Meta Description (160 chars) lengths, count words, and convert text case privately in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitmint.velmoracreatives.com/serp-snippet-tool">
+<meta property="og:site_name" content="KitMint">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Google SERP Snippet Length Checker &amp; Title Tag Counter | KitMint">
+<meta name="twitter:description" content="Live 60-character title tag and 160-character meta description meters with instant Title Case conversion.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "KitMint Google SERP Snippet & Text Formatter",
+  "url": "https://kitmint.velmoracreatives.com/serp-snippet-tool",
+  "description": "Client-side SEO snippet character counter, Title Case converter, and reading time tool for writers and marketers.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the ideal length for a Google Title Tag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keep Google title tags between 50 and 60 characters so they display cleanly on desktop and mobile search results without getting truncated with an ellipsis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many characters should a Meta Description be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meta descriptions should generally stay under 155 to 160 characters. Put your primary value proposition and target keyword in the first 120 characters so mobile snippets capture the key message."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the Title Case converter handle minor words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "KitMint follows standard editorial capitalization rules, keeping short articles, conjunctions, and prepositions (such as a, an, the, and, for, in, of, on, to) lowercase unless they appear as the first word."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my draft copy stored or analyzed on a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All character counts, case transformations, and undo history stay strictly inside your browser's local memory and disappear when you close the page."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'ui-monospace', 'monospace'] },
+      colors: { ink: '#09090b', surface: '#18181b', line: '#27272a' }
+    } }
+  };
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="min-h-screen">
+<div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+
+  <header class="mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 text-white" aria-label="KitMint home">
+        <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="km" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#km)"/><path d="M11 8.5v15M11 16.5l9.5-8M14.8 14l6.2 9.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="text-xl font-bold tracking-tight">KitMint</span>
+      </a>
+      <p class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        100% Client-Side • Zero Uploads • Free Forever
+      </p>
+    </div>
+
+    <nav aria-label="Primary Tools" class="mt-6 flex flex-wrap gap-2">
+      <a href="/" class="tab">All Tools Hub</a>
+      <a href="/image-compressor" class="tab">Image Compressor</a>
+      <a href="/png-to-webp" class="tab">PNG to WebP</a>
+      <a href="/profit-margin-calculator" class="tab">Profit Calculator</a>
+      <a href="/roas-calculator" class="tab">ROAS Calculator</a>
+      <a href="/serp-snippet-tool" class="tab nav-pill-active" aria-current="page">SERP Snippet Checker</a>
+    </nav>
+
+    <div class="mt-8 mb-6 max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Google SERP Snippet Length Checker &amp; Text Formatter</h1>
+      <p class="mt-3 text-zinc-400 max-w-2xl">Check Google Title Tag (60-character) and Meta Description (160-character) limits in real time, estimate reading time, and format headlines into clean Title Case.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="panel-text" class="grid gap-4 lg:grid-cols-3">
+      <div class="card p-5 lg:col-span-2">
+        <label for="txt" class="text-base font-semibold text-white block mb-3">Title tag, meta description, or article draft</label>
+        <textarea id="txt" class="field" placeholder="Paste your SEO title tag, meta description, or product copy here…" spellcheck="true"></textarea>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <button class="btn" data-act="title">Title Case</button>
+          <button class="btn" data-act="upper">UPPERCASE</button>
+          <button class="btn" data-act="lower">lowercase</button>
+          <button class="btn" data-act="spaces">Remove extra spaces</button>
+          <button class="btn" id="undo" disabled>Undo</button>
+          <button class="btn btn-primary ml-auto" id="copy">Copy to clipboard</button>
+        </div>
+      </div>
+      <div class="grid gap-4 content-start">
+        <div class="card p-5">
+          <dl class="grid grid-cols-3 gap-3">
+            <div><dt class="label">Characters</dt><dd id="cChars" class="num text-xl text-white">0</dd></div>
+            <div><dt class="label">Words</dt><dd id="cWords" class="num text-xl text-white">0</dd></div>
+            <div><dt class="label">Reading time</dt><dd id="cRead" class="num text-xl text-white">0s</dd></div>
+          </dl>
+        </div>
+        <div class="card p-5">
+          <h2 class="text-base font-semibold text-white mb-4">Google SERP length meters</h2>
+          <div class="flex justify-between text-xs text-zinc-400 mb-1"><span>Title tag (recommended ≤ 60)</span><span id="tLen" class="num">0 / 60</span></div>
+          <div class="meter h-1.5 rounded-full bg-zinc-900 mb-4"><span id="tBar" style="width:0%"></span></div>
+          <div class="flex justify-between text-xs text-zinc-400 mb-1"><span>Meta description (recommended ≤ 160)</span><span id="mLen" class="num">0 / 160</span></div>
+          <div class="meter h-1.5 rounded-full bg-zinc-900"><span id="mBar" style="width:0%"></span></div>
+          <p class="text-xs text-zinc-500 mt-4">Progress bars turn amber when your text exceeds recommended Google search display thresholds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="how-title">
+      <h2 id="how-title" class="text-xl sm:text-2xl font-bold tracking-tight text-white">How to check SEO snippet lengths</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <article class="card p-5">
+          <span class="num text-xs font-bold text-indigo-400">STEP 01</span>
+          <h3 class="mt-1 text-base font-semibold text-white">Paste your title or meta tag</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">Type or paste your page title, meta description, or product listing copy into the editor.</p>
+        </article>
+        <article class="card p-5">
+          <span class="num text-xs font-bold text-indigo-400">STEP 02</span>
+          <h3 class="mt-1 text-base font-semibold text-white">Watch the 60 &amp; 160 character meters</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">Keep title tags within the 60-character mark and meta descriptions within 160 characters to avoid truncation in Google SERPs.</p>
+        </article>
+        <article class="card p-5">
+          <span class="num text-xs font-bold text-indigo-400">STEP 03</span>
+          <h3 class="mt-1 text-base font-semibold text-white">Clean casing and copy</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">Apply smart Title Case, strip duplicate whitespace, and copy your polished snippet directly to your CMS.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="text-xl sm:text-2xl font-bold tracking-tight text-white">Frequently asked questions</h2>
+      <div class="mt-6 grid gap-3 max-w-3xl">
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">What is the ideal length for a Google Title Tag?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">Keep Google title tags between 50 and 60 characters so they display cleanly on desktop and mobile search results without getting truncated with an ellipsis.</p>
+        </details>
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">How many characters should a Meta Description be?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">Meta descriptions should generally stay under 155 to 160 characters. Put your primary value proposition and target keyword in the first 120 characters so mobile snippets capture the key message.</p>
+        </details>
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">How does the Title Case converter handle minor words?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">KitMint follows standard editorial capitalization rules, keeping short articles, conjunctions, and prepositions (such as a, an, the, and, for, in, of, on, to) lowercase unless they appear as the first word.</p>
+        </details>
+        <details class="faq card">
+          <summary><h3 class="text-base font-medium text-white">Is my draft copy stored or analyzed on a server?</h3></summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400">No. All character counts, case transformations, and undo history stay strictly inside your browser's local memory and disappear when you close the page.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-14 border-t border-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+    <p>© 2026 KitMint. 100% Client-Side • Zero Uploads • Free Forever.</p>
+    <nav aria-label="Footer" class="flex flex-wrap gap-4">
+      <a href="/" class="hover:text-zinc-300">Home</a>
+      <a href="/about" class="hover:text-zinc-300">About</a>
+      <a href="/privacy" class="hover:text-zinc-300">Privacy Policy</a>
+      <a href="/terms" class="hover:text-zinc-300">Terms of Service</a>
+      <a href="/contact" class="hover:text-zinc-300">Contact</a>
+    </nav>
+  </footer>
+</div>
+
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+<script src="/script.js"></script>
+</body>
+</html>
